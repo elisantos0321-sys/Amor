@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Brian</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #fff5f5;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .instruccion {
+            color: #d63384;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .abrazo-btn {
+            font-size: 100px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            user-select: none;
+            display: inline-block;
+        }
+
+        .abrazo-btn:active {
+            transform: scale(1.4);
+        }
+
+        .mensaje-flotante {
+            position: absolute;
+            color: #ff4d6d;
+            font-weight: bold;
+            pointer-events: none;
+            width: 200px;
+            animation: subir 3s ease-out forwards;
+        }
+
+        @keyframes subir {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-180px); opacity: 0; }
+        }
+
+        .firma {
+            margin-top: 40px;
+            color: #b05a7a;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <p class="instruccion">Mantené presionado para recibir un abrazo</p>
+
+    <div class="abrazo-btn" onmousedown="darAbrazo(event)" ontouchstart="darAbrazo(event)">
+        🫂
+    </div>
+
+    <div class="firma">
+        Acá estoy amor mío te amo Brian ✨
+    </div>
+
+    <script>
+        function darAbrazo(e) {
+            const span = document.createElement('div');
+            span.className = 'mensaje-flotante';
+            // El mensaje que pediste
+            span.innerText = "Acá estoy amor mío te amo Brian";
+
+            const x = e.clientX || (e.touches ? e.touches[0].clientX : window.innerWidth / 2);
+            const y = e.clientY || (e.touches ? e.touches[0].clientY : window.innerHeight / 2);
+            
+            span.style.left = (x - 100) + 'px';
+            span.style.top = (y - 50) + 'px';
+
+            document.body.appendChild(span);
+
+            setTimeout(() => span.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
